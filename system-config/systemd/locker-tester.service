@@ -1,15 +1,14 @@
+# Dijalankan/dihentikan oleh SPN Test Launcher. TIDAK aktif otomatis saat boot (tanpa [Install]).
 [Unit]
-Description=Locker Cell Tester (master RS485 + web UI)
+Description=Locker Cell Tester (master RS485 + web UI port 8080)
 After=network.target
 
 [Service]
-Type=simple
-User=pi
+ExecStart=/usr/bin/python3 @HOME@/LockerCellTester/raspi/app.py
+WorkingDirectory=@HOME@/LockerCellTester/raspi
+User=@USER@
 SupplementaryGroups=dialout
-WorkingDirectory=/home/pi/LockerCellTester/raspi
-ExecStart=/usr/bin/python3 "/home/pi/LockerCellTester/raspi/app.py"
-Restart=always
+# on-failure: restart bila crash, tapi TIDAK restart setelah "Keluar Service" (exit 0)
+Restart=on-failure
 RestartSec=2
-
-[Install]
-WantedBy=multi-user.target
+TimeoutStopSec=8

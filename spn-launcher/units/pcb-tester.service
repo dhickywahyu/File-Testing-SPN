@@ -1,0 +1,14 @@
+# Dijalankan/dihentikan oleh SPN Test Launcher. TIDAK aktif otomatis saat boot (tanpa [Install]).
+[Unit]
+Description=PCB QC Tester v3.3 (web UI port 8080)
+After=network.target time-sync.target
+
+[Service]
+ExecStart=/usr/bin/python3 @HOME@/PCBTester/raspi/app.py
+WorkingDirectory=@HOME@/PCBTester/raspi
+# root: perlu untuk menyetel jam sistem dari RTC
+User=root
+# on-failure: restart bila crash, tapi TIDAK restart setelah "Keluar Service" (exit 0)
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=8

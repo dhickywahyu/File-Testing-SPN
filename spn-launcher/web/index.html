@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPN Test Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+      </div>
+      <div>
+        <h1>SPN Test Launcher</h1>
+        <p>Pilih instrumen pengujian yang akan dijalankan &middot; <span id="host">-</span></p>
+      </div>
+    </div>
+    <div class="clock"><div id="time">--:--</div><small id="date">&nbsp;</small></div>
+    <button type="button" class="btn-close" id="btnQuit" title="Tutup launcher tanpa menjalankan service">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      Tutup
+    </button>
+  </header>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari service…" autocomplete="off">
+    </label>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="running hidden" id="running"></div>
+
+  <main class="grid-wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">Tidak ada service yang cocok.</div>
+    <div class="warn hidden" id="regErr"></div>
+  </main>
+
+  <footer class="foot">
+    Hanya <b>satu service</b> berjalan dalam satu waktu. Tekan <b class="red">Keluar Service</b> di dalam service untuk kembali ke desktop.
+    Tidak ada service yang aktif otomatis saat Raspi menyala.
+  </footer>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="ov-box" id="ovBox">
+    <div class="ov-icon" id="ovIcon"></div>
+    <b id="ovTitle"></b>
+    <small id="ovSub"></small>
+    <pre id="ovDetail" class="hidden"></pre>
+    <div class="ov-actions hidden" id="ovActions"><button type="button" id="ovClose">Tutup</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

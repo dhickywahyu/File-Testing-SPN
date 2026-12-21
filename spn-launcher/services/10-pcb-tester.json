@@ -1,0 +1,13 @@
+{
+  "id": "pcb-tester",
+  "name": "PCB QC Tester v3.3",
+  "description": "Uji fungsi PCB v3.3: digital input kiri/kanan, relay, RTC DS3231, RS485 ke ESP32-S3, display MAX7219 32x8 (bertahap), kesimpulan QC.",
+  "category": "PCB",
+  "icon": "chip",
+  "color": "#3b82f6",
+  "unit": "pcb-tester.service",
+  "url": "http://127.0.0.1:8080",
+  "health": "/api/state",
+  "version": "3.3",
+  "order": 10
+}

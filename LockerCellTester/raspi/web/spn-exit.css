@@ -1,0 +1,37 @@
+/* SPN Test Launcher - tombol "Keluar Service" (gaya mandiri, tidak bergantung CSS service) */
+.spn-exit {
+  display: inline-flex; align-items: center; gap: .45em; flex: none;
+  padding: .5em 1em; border-radius: .55em; cursor: pointer;
+  font: inherit; font-size: .9rem; font-weight: 700; white-space: nowrap; line-height: 1.2;
+  color: #fecaca; background: rgba(239, 68, 68, .12); border: 1px solid rgba(239, 68, 68, .55);
+  transition: background .15s, transform .1s;
+}
+.spn-exit svg { width: 1.15em; height: 1.15em; flex: none; }
+.spn-exit:hover { background: rgba(239, 68, 68, .22); }
+.spn-exit:active { transform: scale(.97); }
+.spn-exit.armed { color: #fff; background: #dc2626; border-color: #dc2626; animation: spnExitPulse .8s infinite; }
+@keyframes spnExitPulse { 50% { box-shadow: 0 0 0 .35em rgba(220, 38, 38, .3); } }
+
+.spn-exit-overlay {
+  position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center;
+  background: rgba(5, 9, 14, .86); backdrop-filter: blur(3px);
+  font-family: "Inter", "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+}
+.spn-exit-overlay.show { display: flex; }
+.spn-exit-box {
+  display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center;
+  min-width: 22rem; max-width: 34rem; padding: 2rem 2.4rem; border-radius: 1rem;
+  background: #111923; border: 1px solid #2e3f55; color: #e8eef6; box-shadow: 0 1rem 3rem rgba(0, 0, 0, .6);
+}
+.spn-exit-box b { font-size: 1.35rem; }
+.spn-exit-box small { color: #93a3b8; font-size: .95rem; line-height: 1.45; }
+.spn-exit-box.err { border-color: #ef4444; }
+.spn-exit-close {
+  margin-top: .4rem; padding: .5rem 1.4rem; border-radius: .5rem; cursor: pointer; font: inherit; font-weight: 600;
+  color: #e8eef6; background: #1c2837; border: 1px solid #2e3f55;
+}
+.spn-exit-spin {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: .3rem solid #243244; border-top-color: #ef4444; animation: spnExitSpin .8s linear infinite;
+}
+@keyframes spnExitSpin { to { transform: rotate(360deg); } }

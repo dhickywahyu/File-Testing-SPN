@@ -229,6 +229,12 @@ class App:
             self.meta["serial"] = str(d.get("serial", self.meta["serial"]))[:40]
             self.meta["operator"] = str(d.get("operator", self.meta["operator"]))[:40]
             return self.save_report()
+        if cmd == "exit_service":
+            # Tombol "Keluar Service": berhenti bersih (exit 0) -> systemd tidak me-restart
+            # (Restart=on-failure), SPN Test Launcher menutup layar kiosk.
+            h.add_log("Keluar Service ditekan - program dihentikan", "warn")
+            threading.Timer(0.6, lambda: os.kill(os.getpid(), signal.SIGTERM)).start()
+            return True, "Service dihentikan"
         return False, "Perintah tidak dikenal: %s" % cmd
 
     def save_report(self):

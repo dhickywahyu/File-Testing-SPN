@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCB QC Tester</title>
 <link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/spn-exit.css">
 </head>
 <body>
 <div class="app">
@@ -20,6 +22,7 @@
     <div class="top-verdict" id="topVerdict"><span class="dot"></span><span id="topVerdictText">Memuat…</span></div>
     <div class="top-right">
       <div class="conn" id="conn"><span class="dot"></span><span id="connText">Menghubungkan…</span></div>
+      <button type="button" class="spn-exit" id="spnExit" data-endpoint="/api/cmd/exit_service"></button>
       <div class="clock">
         <div class="clock-time" id="sysTime">--:--:--</div>
         <div class="clock-date" id="sysDate">&nbsp;</div>
@@ -225,5 +228,6 @@
 </div>
 <div id="toast" class="toast"></div>
 <script src="/static/app.js"></script>
+<script src="/static/spn-exit.js"></script>
 </body>
 </html>

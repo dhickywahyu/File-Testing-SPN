@@ -1,0 +1,14 @@
+{
+  "id": "nama-tester",
+  "name": "Nama Tester Baru",
+  "description": "Penjelasan singkat apa yang diuji.",
+  "category": "PCB",
+  "icon": "generic",
+  "color": "#22c55e",
+  "unit": "nama-tester.service",
+  "url": "http://127.0.0.1:8080",
+  "health": "/",
+  "version": "1.0",
+  "order": 30,
+  "enabled": true
+}

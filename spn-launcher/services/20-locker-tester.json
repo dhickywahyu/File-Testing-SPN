@@ -1,0 +1,13 @@
+{
+  "id": "locker-tester",
+  "name": "Locker Cell Tester",
+  "description": "Uji open cell locker 10 cell lewat RS485 ke ESP32-S3: solenoid, sensor pintu, LED cell, buka semua berurutan.",
+  "category": "Locker",
+  "icon": "locker",
+  "color": "#f59e0b",
+  "unit": "locker-tester.service",
+  "url": "http://127.0.0.1:8080",
+  "health": "/api/state",
+  "version": "1.0",
+  "order": 20
+}

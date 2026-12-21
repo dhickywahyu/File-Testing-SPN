@@ -34,6 +34,10 @@ bash install.sh
 sudo reboot
 ```
 
+Service `locker-tester` **tidak** jalan otomatis saat boot. Setelah reboot, buka **SPN Test Launcher** di desktop
+lalu pilih Locker Cell Tester. Tombol **Keluar Service** (kanan atas) menghentikan semua aksi dan service, lalu
+kembali ke desktop. Untuk Raspi baru, pakai installer lengkap di root repo (`install-spn-tester.sh`).
+
 RTC DS3231 (VCC→pin 1, SDA→pin 3, SCL→pin 5, GND→pin 9):
 ```bash
 bash setup_rtc.sh

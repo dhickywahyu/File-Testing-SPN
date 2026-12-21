@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import signal
 import sys
 import threading
@@ -120,6 +121,13 @@ def make_handler(master: LockerMaster, sim: Optional[SimulatedESP32]):
                 ok, msg = master.request_stop()
             elif path == "/api/test/reset":
                 ok, msg = master.reset_tests()
+            elif path == "/api/exit_service":
+                # Tombol "Keluar Service": stop semua aksi lalu berhenti bersih (exit 0).
+                # Service memakai Restart=on-failure -> tidak di-restart; SPN Test Launcher menutup kiosk.
+                master.request_stop()
+                logging.info("Keluar Service ditekan - program dihentikan")
+                threading.Timer(0.6, lambda: os.kill(os.getpid(), signal.SIGTERM)).start()
+                ok, msg = True, "Service dihentikan"
             elif path == "/api/sim/door" and sim is not None:
                 if not 1 <= cell <= sim.num_cells:
                     ok, msg = False, "Nomor cell tidak valid"

@@ -10,8 +10,8 @@
 #   1. Memasang python3-serial & chromium
 #   2. Menambahkan user ke grup dialout (akses port serial)
 #   3. Mengaktifkan UART GPIO14 (TX) / GPIO15 (RX) dan melepas login console dari serial
-#   4. Memasang service systemd "locker-tester" (backend otomatis jalan saat boot)
-#   5. Autostart Chromium kiosk (UI layar penuh) saat desktop login
+#   4. Memasang service systemd "locker-tester" (TIDAK jalan saat boot; dijalankan lewat SPN Test Launcher)
+#   5. Menghapus autostart kiosk lama (UI dibuka dari SPN Test Launcher)
 # =============================================================================
 set -euo pipefail
 
@@ -57,10 +57,11 @@ done
 echo "  config.txt : $CONFIG (backup: $CONFIG.bak-locker)"
 echo "  cmdline.txt: $CMDLINE (backup: $CMDLINE.bak-locker)"
 
-step 4/5 "Memasang service backend (systemd): locker-tester"
+step 4/5 "Memasang service backend (systemd): locker-tester (dijalankan lewat SPN Test Launcher)"
 sudo tee "$SERVICE_FILE" >/dev/null <<EOF
+# Dijalankan/dihentikan oleh SPN Test Launcher. TIDAK aktif otomatis saat boot (tanpa [Install]).
 [Unit]
-Description=Locker Cell Tester (master RS485 + web UI)
+Description=Locker Cell Tester (master RS485 + web UI port 8080)
 After=network.target
 
 [Service]
@@ -69,27 +70,18 @@ User=$RUN_USER
 SupplementaryGroups=dialout
 WorkingDirectory=$APP_DIR
 ExecStart=/usr/bin/python3 "$APP_DIR/app.py"
-Restart=always
+# on-failure: restart bila crash, tidak restart setelah "Keluar Service" (exit 0)
+Restart=on-failure
 RestartSec=2
-
-[Install]
-WantedBy=multi-user.target
+TimeoutStopSec=8
 EOF
+sudo rm -f /etc/systemd/system/multi-user.target.wants/locker-tester.service
 sudo systemctl daemon-reload
-sudo systemctl enable locker-tester.service
-sudo systemctl restart locker-tester.service
 
-step 5/5 "Autostart UI layar penuh (Chromium kiosk)"
+step 5/5 "UI dibuka lewat SPN Test Launcher (bukan autostart)"
 chmod +x "$APP_DIR/kiosk.sh" "$APP_DIR/start.sh"
-mkdir -p "$HOME/.config/autostart"
-cat > "$HOME/.config/autostart/locker-kiosk.desktop" <<EOF
-[Desktop Entry]
-Type=Application
-Name=Locker Cell Tester (kiosk)
-Exec=$APP_DIR/kiosk.sh
-X-GNOME-Autostart-enabled=true
-EOF
+rm -f "$HOME/.config/autostart/locker-kiosk.desktop"
 
 printf '\n\033[1;32mInstalasi selesai.\033[0m Reboot agar UART & grup dialout aktif:  sudo reboot\n'
-echo "Setelah reboot: backend berjalan otomatis dan UI tampil layar penuh."
+echo "Setelah reboot: buka SPN Test Launcher di desktop lalu pilih Locker Cell Tester."
 echo "Cek backend : systemctl status locker-tester    |  log: journalctl -u locker-tester -f"

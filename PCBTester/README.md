@@ -14,9 +14,9 @@ pcb_tester/
 │   ├── testers.py            logika pengujian tiap fungsi
 │   ├── hw/                   driver GPIO, MAX7219, DS3231, protokol RS485
 │   ├── static/               UI (index.html, style.css, app.js)
-│   ├── install.sh            instalasi otomatis + autostart (Pi baru)
+│   ├── install.sh            instalasi (paket, I2C/UART, service on-demand)
 │   ├── kiosk.sh              membuka UI layar penuh
-│   └── switch-tester.sh      pindah PCB Tester <-> Locker Cell Tester
+│   └── switch-tester.sh      (tidak dipakai lagi, diganti SPN Test Launcher)
 └── esp32/RS485_Responder/    sketch Arduino untuk ESP32-S3-DevKitC
 ```
 
@@ -43,16 +43,24 @@ pcb_tester/
 
 ## Instalasi di Raspberry Pi
 
-1. Salin folder `raspi` ke Pi, misalnya ke `/home/pi/pcb_tester/raspi`.
+**Cara termudah (Raspi baru):** pakai installer lengkap di root repo. Installer ini memasang PCB Tester,
+Locker Cell Tester dan SPN Test Launcher sekaligus. Lihat `README.md` di root repo.
+
+Instalasi PCB Tester saja:
+1. Salin folder `PCBTester` ke home user, mis. `~/PCBTester`.
 2. Jalankan:
    ```bash
-   cd /home/pi/pcb_tester/raspi && bash install.sh
+   sudo bash ~/PCBTester/raspi/install.sh
    ```
-   Skrip ini: memasang `python3-lgpio`, `python3-serial`, `smbus2`; mengaktifkan I2C & UART
-   hardware; mematikan serial console, Bluetooth (`dtoverlay=disable-bt` agar UART PL011
-   stabil), SPI0 & 1-Wire; membuat service `pcb-tester` (jalan otomatis saat boot) dan
-   autostart Chromium kiosk. Backup config lama: `config.txt.bak-pcbtester`.
-3. `sudo reboot` → UI tampil otomatis.
+   Yang dilakukan skrip ini:
+   - Memasang `python3-lgpio`, `python3-serial`, `smbus2`.
+   - Mengaktifkan I2C, UART hardware, dan overlay RTC DS3231.
+   - Mematikan serial console, Bluetooth (`dtoverlay=disable-bt`, agar UART PL011 stabil), SPI0, dan 1-Wire.
+   - Membuat service `pcb-tester` yang **tidak** jalan otomatis saat boot. Service ini dijalankan lewat SPN Test Launcher.
+   - Backup config lama disimpan di `config.txt.bak-pcbtester`.
+3. `sudo reboot`, lalu buka **SPN Test Launcher** di desktop dan pilih PCB QC Tester.
+
+Tombol **Keluar Service** (kanan atas UI) mematikan relay, menghentikan service, dan menutup layar kembali ke desktop.
 
 Menjalankan manual (tanpa service):
 ```bash
@@ -61,21 +69,11 @@ sudo python3 app.py
 `sudo` diperlukan agar program boleh mengubah jam sistem (sinkron RTC → sistem).
 Mode simulasi (bisa di PC/laptop untuk melihat UI tanpa hardware): `python3 app.py --sim`.
 
-### Instalasi yang sudah terpasang di Raspi `raspi-testing-pcb` (10.10.0.30)
+### Menjalankan bersama Locker Cell Tester
 
-- Lokasi program: `/home/pi/PCBTester/raspi` · service `pcb-tester` (root, autostart) ·
-  kiosk autostart `~/.config/autostart/pcb-tester-kiosk.desktop`.
-- OS Bullseye → backend GPIO **RPi.GPIO**; RTC dibaca langsung lewat `/dev/i2c-1`
-  (kompatibel dengan `dtoverlay=i2c-rtc,ds3231` yang sudah aktif). `config.txt` **tidak diubah**.
-- Locker Cell Tester **dinonaktifkan, tidak dihapus**, karena memakai `/dev/serial0` & port 8080
-  yang sama. Pindah aplikasi kapan saja:
-  ```bash
-  ~/PCBTester/raspi/switch-tester.sh locker
-  ```
-  ```bash
-  ~/PCBTester/raspi/switch-tester.sh pcb
-  ```
-- UI juga bisa dibuka dari PC lain di jaringan: `http://10.10.0.30:8080`.
+PCB Tester dan Locker Cell Tester memakai `/dev/serial0` dan port 8080 yang sama, sehingga hanya satu
+yang boleh berjalan. Pilih lewat **SPN Test Launcher** (`~/spn-launcher`): service lain otomatis dihentikan.
+Tidak ada service yang aktif saat boot. `switch-tester.sh` sudah tidak dipakai.
 
 ## Program ESP32-S3 (lawan RS485)
 

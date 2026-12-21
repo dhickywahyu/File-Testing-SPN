@@ -1,36 +1,58 @@
 # File Testing SPN
 
-Backup file dari Raspberry Pi 4B **raspi-testing-pcb** (`/home/pi`), diambil 13 Nov 2026.
+Program pengujian untuk Raspberry Pi 4B, ditambah backup file dari Raspi **raspi-testing-pcb** (`/home/pi`).
 
-## Isi
+## Instal di Raspberry Pi baru (PCB Tester + Locker Cell Tester + SPN Test Launcher)
+
+Diuji di Raspberry Pi OS **Trixie** (Debian 13, desktop Wayland). Juga mendukung Bookworm dan Bullseye.
+Jalankan sebagai user desktop (bukan login root). Raspi harus terhubung ke internet untuk `apt`.
+
+```bash
+cd ~ && git clone https://github.com/dhickywahyu/File-Testing-SPN.git
+```
+```bash
+sudo bash ~/File-Testing-SPN/install-spn-tester.sh
+```
+```bash
+sudo reboot
+```
+
+Setelah reboot, klik ikon **SPN Test Launcher** di desktop. Ikon yang sama juga ada di menu aplikasi dan di taskbar. Lalu pilih service.
+
+Yang dipasang oleh `install-spn-tester.sh`:
+
+| Langkah | Isi |
+|---|---|
+| Salin program | `~/PCBTester`, `~/LockerCellTester`, `~/spn-launcher`. Folder lama dicadangkan ke `*.bak-<tanggal>`; `settings.json`, `reports/` dan `logs/` lama dipertahankan |
+| Sistem (installer PCB Tester) | Paket Python (lgpio, serial, smbus2), I2C + overlay RTC DS3231, UART GPIO14/15 untuk RS485 (Bluetooth & serial console dimatikan), SPI0/1-Wire/I2S OFF. Backup config: `config.txt.bak-pcbtester` |
+| Locker Cell Tester | User masuk grup `dialout`, Chromium dipasang bila belum ada |
+| SPN Test Launcher | Unit `pcb-tester` & `locker-tester` (**tidak** aktif saat boot), izin polkit start/stop `*-tester.service` tanpa password, shortcut desktop/menu/taskbar |
+
+**Update di Raspi yang sudah terpasang:** jalankan `cd ~/File-Testing-SPN && git pull`, lalu jalankan lagi `install-spn-tester.sh`.
+
+### Cara kerja
+
+- Tidak ada service yang berjalan saat Raspi menyala.
+- Launcher menampilkan daftar service. Memilih satu service akan menghentikan service lain, karena semuanya memakai port 8080 dan serial yang sama.
+- Di setiap service ada tombol **Keluar Service** (tekan 2x). Service berhenti dan layar kembali ke desktop.
+- Menambah service baru (10–20+): lihat `spn-launcher/README.md`.
+
+## Isi repo
 
 | Folder / file | Keterangan |
 |---|---|
-| `PCBTester/` | Program tester PCB (dipakai oleh `pcb-tester.service`) |
-| `LockerCellTester/` | Tester locker cell + firmware ESP32 (dipakai oleh `locker-tester.service`) |
+| `install-spn-tester.sh` | Installer lengkap untuk Raspi baru |
+| `spn-launcher/` | SPN Test Launcher: menu pilih service, tombol Keluar Service bersama, installer |
+| `PCBTester/` | PCB QC Tester v3.3 (`pcb-tester.service`) + sketch ESP32-S3 lawan RS485 |
+| `LockerCellTester/` | Locker Cell Tester + firmware ESP32 (`locker-tester.service`) |
 | `LockerCellTester.bak-20260923-195528/` | Backup lama LockerCellTester |
-| `spn-advertisement/`, `spn-testingdisplay/`, `spn-testingpcb3.0/`, `spn-testingpcb4.0/`, `testingpcb3.2/`, `test-relay/`, `test-serial/`, `restart_project/` | Proyek & skrip testing lain |
-| `setup_rtc.sh` | Skrip setup RTC |
-| `system-config/systemd/` | Service systemd custom (salin ke `/etc/systemd/system/`) |
-| `system-config/boot/` | `config.txt` & `cmdline.txt` dari `/boot` (referensi saja) |
+| `spn-advertisement/`, `spn-testingdisplay/`, `spn-testingpcb3.0/`, `spn-testingpcb4.0/`, `testingpcb3.2/`, `test-relay/`, `test-serial/`, `restart_project/` | Proyek & skrip testing lain (backup) |
+| `setup_rtc.sh` | Skrip setup RTC lama (tidak diperlukan oleh PCB Tester) |
+| `system-config/systemd/` | Unit systemd. `pcb-tester` & `locker-tester` sama dengan `spn-launcher/units/` (dipasang oleh installer) |
+| `system-config/boot/` | `config.txt` & `cmdline.txt` dari Raspi lama (referensi saja) |
 
-**Tidak ikut di-backup:** OS, `.platformio` (toolchain), cache/config desktop, `venv`, `__pycache__`, `.pio`, `.ssh`,
-serta `spn-gate/` dan `spn-dds-hardware/` (repo private perusahaan — clone langsung dari
-`github.com/soulparking/spn-gate` branch `master` dan `github.com/soulparking/spn-dds-hardware`
-branch `dev/panel-dispenser-pro`; `.env` spn-gate dibuat ulang dari `.env.example`).
-
-## Restore di Raspberry Pi lain
-
-```bash
-cd ~
-git clone https://github.com/dhickywahyu/File-Testing-SPN.git
-cp -r File-Testing-SPN/. ~/          # atau salin folder yang diperlukan saja
-
-# Service systemd
-sudo cp ~/File-Testing-SPN/system-config/systemd/*.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now pcb-tester.service    # sesuaikan service yang dipakai
-
-# Virtualenv Python dibuat ulang per proyek bila perlu, contoh:
-cd ~/test-serial && python3 -m venv venv && . venv/bin/activate
-```
+**Tidak ikut di-backup:**
+- OS, `.platformio` (toolchain), cache/config desktop, `venv`, `__pycache__`, `.pio`, `.ssh`.
+- `spn-gate/` dan `spn-dds-hardware/`, karena keduanya repo private perusahaan. Clone langsung dari
+  `github.com/soulparking/spn-gate` branch `master` dan `github.com/soulparking/spn-dds-hardware`
+  branch `dev/panel-dispenser-pro`. File `.env` spn-gate dibuat ulang dari `.env.example`.
