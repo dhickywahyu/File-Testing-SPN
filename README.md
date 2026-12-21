@@ -24,7 +24,7 @@ Yang dipasang oleh `install-spn-tester.sh`:
 | Langkah | Isi |
 |---|---|
 | Salin program | `~/PCBTester`, `~/LockerCellTester`, `~/spn-launcher`. Folder lama dicadangkan ke `*.bak-<tanggal>`; `settings.json`, `reports/` dan `logs/` lama dipertahankan |
-| Sistem (installer PCB Tester) | Paket Python (lgpio, serial, smbus2), I2C + overlay RTC DS3231, UART GPIO14/15 untuk RS485 (Bluetooth & serial console dimatikan), SPI0/1-Wire/I2S OFF. Backup config: `config.txt.bak-pcbtester` |
+| Sistem (installer PCB Tester) | Paket Python (lgpio, serial, smbus2), I2C + overlay RTC DS3231, UART PL011 di GPIO14/15 untuk RS485 (Bluetooth tetap aktif lewat `miniuart-bt`, serial console dimatikan), SPI0/1-Wire/I2S OFF. Backup config: `config.txt.bak-pcbtester` |
 | Locker Cell Tester | User masuk grup `dialout`, Chromium dipasang bila belum ada |
 | SPN Test Launcher | Unit `pcb-tester` & `locker-tester` (**tidak** aktif saat boot), izin polkit start/stop `*-tester.service` tanpa password, shortcut desktop/menu/taskbar |
 

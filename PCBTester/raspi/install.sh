@@ -26,9 +26,13 @@ fi
 CONFIG=/boot/firmware/config.txt; [ -f "$CONFIG" ] || CONFIG=/boot/config.txt
 echo ">> [3/6] Menyesuaikan $CONFIG"
 [ -f "$CONFIG.bak-pcbtester" ] || sudo cp "$CONFIG" "$CONFIG.bak-pcbtester"
-# UART PL011 yang stabil di GPIO14/15 (Bluetooth dimatikan)
-grep -q '^dtoverlay=disable-bt' "$CONFIG" || echo 'dtoverlay=disable-bt' | sudo tee -a "$CONFIG" >/dev/null
-sudo systemctl disable hciuart 2>/dev/null || true
+# UART PL011 yang stabil di GPIO14/15 untuk RS485; Bluetooth TETAP aktif (dipindah ke mini-UART)
+sudo sed -i 's/^dtoverlay=disable-bt$/dtoverlay=miniuart-bt/' "$CONFIG"
+grep -q '^dtoverlay=miniuart-bt' "$CONFIG" || echo 'dtoverlay=miniuart-bt' | sudo tee -a "$CONFIG" >/dev/null
+# clock inti dikunci agar baud mini-UART (Bluetooth) stabil
+grep -q '^core_freq_min=500' "$CONFIG" || echo 'core_freq_min=500' | sudo tee -a "$CONFIG" >/dev/null
+sudo systemctl enable bluetooth 2>/dev/null || true
+sudo systemctl enable hciuart 2>/dev/null || true
 # GPIO 7,8,9,10 dipakai sebagai input -> SPI0 harus OFF
 sudo sed -i 's/^dtparam=spi=on/#dtparam=spi=on  # dimatikan oleh PCB tester (GPIO7-10 dipakai input)/' "$CONFIG"
 # GPIO4 dipakai relay -> 1-Wire harus OFF

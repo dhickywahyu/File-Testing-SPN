@@ -4,13 +4,11 @@
   padding: .5em 1em; border-radius: .55em; cursor: pointer;
   font: inherit; font-size: .9rem; font-weight: 700; white-space: nowrap; line-height: 1.2;
   color: #fecaca; background: rgba(239, 68, 68, .12); border: 1px solid rgba(239, 68, 68, .55);
-  transition: background .15s, transform .1s;
+  transition: background .15s, transform .1s; touch-action: manipulation;
 }
 .spn-exit svg { width: 1.15em; height: 1.15em; flex: none; }
 .spn-exit:hover { background: rgba(239, 68, 68, .22); }
 .spn-exit:active { transform: scale(.97); }
-.spn-exit.armed { color: #fff; background: #dc2626; border-color: #dc2626; animation: spnExitPulse .8s infinite; }
-@keyframes spnExitPulse { 50% { box-shadow: 0 0 0 .35em rgba(220, 38, 38, .3); } }
 
 .spn-exit-overlay {
   position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center;
@@ -26,10 +24,13 @@
 .spn-exit-box b { font-size: 1.35rem; }
 .spn-exit-box small { color: #93a3b8; font-size: .95rem; line-height: 1.45; }
 .spn-exit-box.err { border-color: #ef4444; }
-.spn-exit-close {
-  margin-top: .4rem; padding: .5rem 1.4rem; border-radius: .5rem; cursor: pointer; font: inherit; font-weight: 600;
-  color: #e8eef6; background: #1c2837; border: 1px solid #2e3f55;
+.spn-exit-actions { display: flex; gap: .8rem; margin-top: .6rem; }
+.spn-exit-actions button {
+  min-width: 9rem; padding: .85rem 1.6rem; border-radius: .6rem; cursor: pointer; touch-action: manipulation;
+  font: inherit; font-size: 1.05rem; font-weight: 700; color: #e8eef6; background: #1c2837; border: 1px solid #2e3f55;
 }
+.spn-exit-actions .spn-exit-yes { color: #fff; background: #dc2626; border-color: #dc2626; }
+.spn-exit-actions button:active { transform: scale(.97); }
 .spn-exit-spin {
   width: 2.6rem; height: 2.6rem; border-radius: 50%;
   border: .3rem solid #243244; border-top-color: #ef4444; animation: spnExitSpin .8s linear infinite;

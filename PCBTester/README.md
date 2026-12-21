@@ -55,7 +55,8 @@ Instalasi PCB Tester saja:
    Yang dilakukan skrip ini:
    - Memasang `python3-lgpio`, `python3-serial`, `smbus2`.
    - Mengaktifkan I2C, UART hardware, dan overlay RTC DS3231.
-   - Mematikan serial console, Bluetooth (`dtoverlay=disable-bt`, agar UART PL011 stabil), SPI0, dan 1-Wire.
+   - UART PL011 dipakai RS485; Bluetooth dipindah ke mini-UART (`dtoverlay=miniuart-bt` + `core_freq_min=500`) sehingga tetap aktif.
+   - Mematikan serial console, SPI0, dan 1-Wire.
    - Membuat service `pcb-tester` yang **tidak** jalan otomatis saat boot. Service ini dijalankan lewat SPN Test Launcher.
    - Backup config lama disimpan di `config.txt.bak-pcbtester`.
 3. `sudo reboot`, lalu buka **SPN Test Launcher** di desktop dan pilih PCB QC Tester.
