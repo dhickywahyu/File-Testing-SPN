@@ -30,6 +30,28 @@ Yang dipasang oleh `install-spn-tester.sh`:
 
 **Update di Raspi yang sudah terpasang:** jalankan `cd ~/File-Testing-SPN && git pull`, lalu jalankan lagi `install-spn-tester.sh`.
 
+### Remote dari lokasi/jaringan lain (Tailscale)
+
+Semua Raspi dan laptop masuk satu jaringan privat Tailscale (terenkripsi WireGuard). Tidak perlu IP publik
+atau port forwarding, dan tetap jalan di belakang NAT/4G. Tiap Raspi diakses dengan nama tetap, misalnya
+`ssh testingpcb@spn-tester-01`. Raspberry Pi Connect tetap bisa dipakai sebagai cadangan.
+
+1. **Laptop:** install Tailscale, lalu login dengan akun tailnet.
+2. **Raspi baru:** tambahkan `--tailscale <nama-mesin>` saat instalasi. Pakai nama unik dengan huruf kecil, angka, dan `-`:
+   ```bash
+   sudo bash ~/File-Testing-SPN/install-spn-tester.sh --tailscale spn-tester-02
+   ```
+   Buka link login yang muncul, lalu setujui. Untuk Raspi yang sudah terpasang, cukup jalankan:
+   ```bash
+   curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up --hostname=spn-tester-02
+   ```
+3. **Admin console Tailscale** → Machines → `...` → **Disable key expiry** untuk tiap Raspi, supaya
+   tidak terputus sendiri.
+4. **SSH key** laptop pengelola dimasukkan ke `~/.ssh/authorized_keys` user desktop Raspi (hanya *public key*).
+   Login lalu memakai key, tanpa password.
+
+Akses hanya untuk perangkat yang login ke tailnet yang sama. Perangkat bisa dicabut kapan saja dari admin console.
+
 ### Cara kerja
 
 - Tidak ada service yang berjalan saat Raspi menyala.
