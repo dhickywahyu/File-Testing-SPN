@@ -11,7 +11,7 @@ Menu di desktop Raspberry Pi untuk memilih **service pengujian** yang dijalankan
 
 1. Klik dua kali ikon **SPN Test Launcher** di desktop. Ikon yang sama juga ada di menu aplikasi dan di taskbar.
 2. Pilih kartu service. Bila service banyak, gunakan kolom **Cari** atau tombol kategori.
-3. Selesai menguji, tekan **Keluar Service** (tekan 2x untuk konfirmasi).
+3. Selesai menguji, tekan **Keluar Service**, lalu pilih **Ya, keluar** di dialog konfirmasi.
 
 ## Instalasi / instal ulang
 

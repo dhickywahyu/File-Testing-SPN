@@ -56,7 +56,7 @@ Akses hanya untuk perangkat yang login ke tailnet yang sama. Perangkat bisa dica
 
 - Tidak ada service yang berjalan saat Raspi menyala.
 - Launcher menampilkan daftar service. Memilih satu service akan menghentikan service lain, karena semuanya memakai port 8080 dan serial yang sama.
-- Di setiap service ada tombol **Keluar Service** (tekan 2x). Service berhenti dan layar kembali ke desktop.
+- Di setiap service ada tombol **Keluar Service**. Tekan sekali, lalu pilih **Ya, keluar** di dialog konfirmasi. Service berhenti dan layar kembali ke desktop.
 - Menambah service baru (10–20+): lihat `spn-launcher/README.md`.
 
 ## Isi repo
